@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>打卡信息处理系统 · 数智化中心</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/echarts.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>打卡信息处理系统</h1>
+      <p>拖入 4 个文件 → 自动判定上午/下午缺卡与请出差豁免 → 可视化分析 → 导出 Excel</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. 上传数据（支持拖入或点击选择）</h2>
+        <span id="status" class="status">等待上传</span>
+      </div>
+      <div class="drop-grid" id="dropGrid">
+        <div class="drop" data-key="emp"><b>全员数据</b><span>拖入或点击选择</span><small></small><input type="file" accept=".xlsx,.xls,.csv" hidden></div>
+        <div class="drop" data-key="punch"><b>打卡数据</b><span>拖入或点击选择</span><small></small><input type="file" accept=".xlsx,.xls,.csv" hidden></div>
+        <div class="drop" data-key="leave"><b>请假数据</b><span>拖入或点击选择</span><small></small><input type="file" accept=".xlsx,.xls,.csv" hidden></div>
+        <div class="drop" data-key="trip"><b>出差数据</b><span>拖入或点击选择</span><small></small><input type="file" accept=".xlsx,.xls,.csv" hidden></div>
+      </div>
+      <div class="actions">
+        <button id="btnAnalyze" class="primary">开始计算</button>
+        <button id="btnExport" class="ghost">导出 Excel（按分公司拆分）</button>
+        <span id="msg" class="msg"></span>
+      </div>
+    </section>
+
+    <section class="kpi" id="kpi">
+      <div class="card"><label>判定记录</label><strong id="kRows">-</strong></div>
+      <div class="card"><label>上午缺卡</label><strong id="kAm">-</strong></div>
+      <div class="card"><label>下午缺卡</label><strong id="kPm">-</strong></div>
+      <div class="card"><label>分公司数</label><strong id="kBranch">-</strong></div>
+      <div class="card"><label>豁免半天</label><strong id="kEx">-</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 可视化分析</h2>
+      <div class="charts">
+        <div class="chart-box"><h3>按分公司缺卡人数（柱状图）</h3><div id="chartBar"></div></div>
+        <div class="chart-box"><h3>上下午缺卡占比（饼图）</h3><div id="chartPie"></div></div>
+        <div class="chart-box wide"><h3>按日期缺卡趋势（折线图）</h3><div id="chartLine"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>3. 明细查询与筛选</h2><span id="recCount" class="status"></span></div>
+      <div class="filters">
+        <select id="fBranch"><option value="">全部分公司</option></select>
+        <select id="fDate"><option value="">全部日期</option></select>
+        <select id="fAm"><option value="">上午不限</option><option value="是">上午缺卡</option><option value="否">上午正常</option></select>
+        <select id="fPm"><option value="">下午不限</option><option value="是">下午缺卡</option><option value="否">下午正常</option></select>
+        <input id="fKeyword" placeholder="员工ID / 分公司关键字">
+        <button id="btnQuery" class="primary small">查询</button>
+      </div>
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead><tr><th>分公司</th><th>员工ID</th><th>日期</th><th>上午是否缺卡</th><th>下午是否缺卡</th></tr></thead>
+          <tbody><tr><td colspan="5" class="empty">上传文件并计算后显示结果</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
