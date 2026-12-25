@@ -5,11 +5,11 @@
 //   3. 现场无法连接后端：把 USE_MOCK 改为 true，使用内置演示数据
 const LAN_IP = '10.92.249.1';
 
-// #ifdef MP-WEIXIN
-const DEFAULT_BASE = 'http://' + LAN_IP + ':5000';
-// #endif
-// #ifndef MP-WEIXIN
+// #ifdef H5
 const DEFAULT_BASE = 'http://127.0.0.1:5000';
+// #endif
+// #ifndef H5
+const DEFAULT_BASE = 'http://' + LAN_IP + ':5000';
 // #endif
 
 export default {
