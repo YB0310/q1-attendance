@@ -1,0 +1,19 @@
+# 原始业务数据与计算结果（严禁入库/公开）
+输出/
+代码/后端/exports/
+*.xlsx
+*.xls
+*.csv
+# 例外：仅保留脱敏样例
+!代码/后端/样例数据/*.xlsx
+
+# 打包产物与缓存
+代码/桌面/dist/
+代码/桌面/build/
+*.spec
+__pycache__/
+*.py[cod]
+*.log
+.idea/
+.vscode/
+.DS_Store
