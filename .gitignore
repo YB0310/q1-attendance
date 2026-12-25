@@ -18,6 +18,19 @@ __pycache__/
 代码/小程序/**/node_modules/
 # 二进制安装包（仅随提交包 素材\四端基线 交付，不入库）
 代码/APP/*.apk
+# 非必要的媒体/原始资料/二进制（考题录屏、压缩包、安装包等一律不入库）
+*.wmv
+*.mp4
+*.avi
+*.mov
+*.zip
+*.7z
+*.rar
+*.docx
+*.pdf
+*.exe
+*.jar
+*.apk
 *.log
 .idea/
 .vscode/
