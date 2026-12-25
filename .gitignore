@@ -16,6 +16,8 @@ __pycache__/
 # uni-app 编译产物与依赖
 代码/小程序/**/unpackage/
 代码/小程序/**/node_modules/
+# 二进制安装包（仅随提交包 素材\四端基线 交付，不入库）
+代码/APP/*.apk
 *.log
 .idea/
 .vscode/
