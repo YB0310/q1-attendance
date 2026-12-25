@@ -1,0 +1,37 @@
+{
+    "name" : "Q1Attendance",
+    "appid" : "__UNI__FEFF0FF",
+    "description" : "Q1 打卡信息处理四端统一应用（微信小程序/H5/Android）",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "distribute" : {
+            "android" : {
+                "packagename" : "com.contest.multiend",
+                "permissions" : [ "<uses-permission android:name=\"android.permission.INTERNET\"/>" ]
+            },
+            "ios" : { "dSYMs" : false }
+        }
+    },
+    "mp-weixin" : {
+        "appid" : "touristappid",
+        "setting" : {
+            "urlCheck" : false,
+            "es6" : true,
+            "postcss" : true,
+            "minified" : true
+        },
+        "usingComponents" : true
+    },
+    "h5" : {
+        "devServer" : {
+            "port" : 5174,
+            "disableHostCheck" : true
+        }
+    },
+    "vueVersion" : "2"
+}

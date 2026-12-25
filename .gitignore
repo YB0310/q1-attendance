@@ -13,6 +13,9 @@
 *.spec
 __pycache__/
 *.py[cod]
+# uni-app 编译产物与依赖
+代码/小程序/**/unpackage/
+代码/小程序/**/node_modules/
 *.log
 .idea/
 .vscode/

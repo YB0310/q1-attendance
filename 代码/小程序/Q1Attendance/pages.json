@@ -1,0 +1,19 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "Q1 打卡信息处理" }
+    },
+    {
+      "path": "pages/records/records",
+      "style": { "navigationBarTitleText": "缺卡明细筛选" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Q1 打卡信息处理",
+    "navigationBarBackgroundColor": "#1677FF",
+    "backgroundColor": "#F4F6FA"
+  },
+  "uniIdRouter": {}
+}

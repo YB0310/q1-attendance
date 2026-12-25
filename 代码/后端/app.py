@@ -225,4 +225,5 @@ if __name__ == "__main__":
     init_db()
     port = int(os.getenv("PORT", "5000"))
     print(f"[INFO] Q1 Web 服务已启动：http://127.0.0.1:{port}")
-    app.run(host="127.0.0.1", port=port, debug=False)
+    # 监听 0.0.0.0 以便微信小程序/手机 APP 通过局域网 IP 访问；本机仍可用 127.0.0.1
+    app.run(host="0.0.0.0", port=port, debug=False)
